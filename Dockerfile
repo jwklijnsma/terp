@@ -48,7 +48,7 @@ RUN set -eux; arch="${TARGETARCH:-amd64}"; \
 # Trivy 0.69.4-0.69.6 were compromised (CVE-2026-33634), so bump it deliberately.
 FROM python:${PYTHON_VERSION}-slim AS trivy
 # renovate: datasource=github-releases depName=aquasecurity/trivy
-ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_VERSION=0.77.0
 ARG TARGETARCH
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
