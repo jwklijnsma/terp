@@ -34,6 +34,11 @@ export function Topbar({ info, servers, jobs, onJobs, onSignOut }: { info: Info;
             </option>
           ))}
         </select>
+        {info.user && (
+          <span className="pill ghost" title={t("nav.sso_user")}>
+            {info.user}
+          </span>
+        )}
         {onSignOut && (
           <button className="pill ghost" onClick={onSignOut}>
             {t("nav.signout")}

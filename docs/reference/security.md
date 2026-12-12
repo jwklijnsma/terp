@@ -4,6 +4,10 @@
   it in the tab's session storage and sends it as a header, never as a cookie, so
   cross-site requests can't use it. Report downloads go through `fetch` for the same
   reason.
+- **Single sign-on** (optional): with `TERP_TRUSTED_PROXIES` set, a forward-auth
+  header such as `X-authentik-username` signs a user in, but only on connections from
+  those proxy addresses (checked on the socket, not on `X-Forwarded-For`). From any
+  other address the header is removed before anything reads it.
 - **Headers**: a strict Content-Security-Policy (no outside scripts, styles or
   frames), `X-Frame-Options: DENY`, `nosniff`, no referrer.
 - **Inputs**: archives can't write outside their folder and skip symlinks and

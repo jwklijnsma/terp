@@ -7,6 +7,7 @@ const en = {
   "nav.settings": "Settings",
   "nav.language": "Language",
   "nav.signout": "Sign out",
+  "nav.sso_user": "Signed in through single sign-on",
 
   "login.title": "Sign in",
   "login.help": "Paste the token from TERP_TOKEN. It stays in this browser tab only.",
