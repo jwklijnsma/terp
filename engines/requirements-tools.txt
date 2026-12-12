@@ -1,11 +1,11 @@
 # The tools terp drives, pinned to a commit of each project. Renovate bumps the refs.
 # Build with: pip install -r engines/requirements-tools.txt ./engines
-ansreview[lint] @ git+https://github.com/jwklijnsma/ansreview@1b09c87e1cc2d9c9e0aac8fe336155fbdaaf8770
-helmreview @ git+https://github.com/jwklijnsma/helmreview@a5fd2e6fb55d278de89c5b70704f729edef7b5bc
-fixplan @ git+https://github.com/jwklijnsma/fixplan@82a85035601d84f5c88af2f22edc614df49be3ec
-greenlight @ git+https://github.com/jwklijnsma/greenlight@ba3fcbd1eb8f2eb39258d4eaeff20ab11eb7e42b
-docpipe @ git+https://github.com/jwklijnsma/docpipe@078947830d02ac7d3303cdb147fc5dc74fb54d79
-lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@1e8ad9f49085a1bbf6ded36a0c00e1e9376cb9b2
-vulnboard @ git+https://github.com/jwklijnsma/vulnboard@d1a00f61de81de53f0815231884f3b8cb0202d52
-penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@55ebc096d08d35a2317019cfd3465b1fb214bd1c
-labscout @ git+https://github.com/jwklijnsma/labscout@4774bd839d7c217d4a102dd8d229f01812549c13
+ansreview[lint] @ git+https://github.com/jwklijnsma/ansreview@3c8422fd35ada8444a1b29d549a8ab7daa2652ac
+helmreview @ git+https://github.com/jwklijnsma/helmreview@2b094a3ca2938e42b07cf2e8689058786e028601
+fixplan @ git+https://github.com/jwklijnsma/fixplan@05dcbca232976da9b23bafc35adf58b618b5e5e4
+greenlight @ git+https://github.com/jwklijnsma/greenlight@8bde4e53999bff6f4e2ecd17e49049ac26eca855
+docpipe @ git+https://github.com/jwklijnsma/docpipe@8188fe0d6f6024b2a5316f1e6e5239326c32bfb8
+lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@82defedf0c9261c8838807f52ccbf273e0cdce41
+vulnboard @ git+https://github.com/jwklijnsma/vulnboard@bcef6b8e1c6a29ffa625ce3c1bf72e5af9a3e3a8
+penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@934f76a670a335e3e9c1641cb6a0b5dc5c2433bb
+labscout @ git+https://github.com/jwklijnsma/labscout@150233297faf154e5249f0f29541e87705d83345
