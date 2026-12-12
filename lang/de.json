@@ -1,0 +1,94 @@
+{
+  "errors": {
+    "unauthorized": "Melde dich mit deinem terp-Token an.",
+    "not_found": "Nicht gefunden.",
+    "job_not_found": "Diesen Auftrag gibt es nicht (mehr).",
+    "bad_request": "Die Anfrage ist ungültig: :detail",
+    "engine_unknown": "Es gibt keine Engine namens \":engine\".",
+    "engine_unavailable": "Diese Engine kann hier nicht laufen: :reason",
+    "input_not_accepted": "Diese Engine nimmt keine Eingabe vom Typ \":kind\" an.",
+    "too_large": "Die Datei ist zu groß. Das Limit liegt bei :max MB.",
+    "queue_full": "Die Warteschlange ist voll. Versuche es in ein paar Minuten erneut.",
+    "pentest_disabled": "Pentest-Plan und -Run sind ausgeschaltet. Ein Admin kann sie mit TERP_ENABLE_PENTEST=true einschalten.",
+    "not_cancellable": "Dieser Auftrag ist schon fertig.",
+    "still_running": "Stoppe den Auftrag, bevor du ihn löschst.",
+    "internal": "Auf dem Server ist etwas schiefgelaufen. Details stehen im Log.",
+    "file_not_found": "Diese Berichtsdatei gibt es nicht."
+  },
+  "status": {
+    "queued": "In der Warteschlange",
+    "running": "Läuft",
+    "done": "Fertig",
+    "failed": "Fehlgeschlagen",
+    "cancelled": "Abgebrochen"
+  },
+  "areas": {
+    "review": "Review",
+    "review_description": "Prüfe Ansible, Helm und BIO2-Konformität, bevor es in Produktion geht.",
+    "fix": "Beheben",
+    "fix_description": "Mach aus Befunden einen Schritt-für-Schritt-Plan oder einen Fix im Pull Request.",
+    "knowledge": "Doku & Wissen",
+    "knowledge_description": "Schreibe Dokumentation aus Code und stelle Fragen zu allem, was du indexiert hast.",
+    "security": "Sicherheit",
+    "security_description": "Schwachstellen pro Base Image und Pentests in einem strikten Scope.",
+    "discover": "Erkunden",
+    "discover_description": "Finde heraus, was in deinem Netz läuft, und plane Monitoring und NetBox-Einträge."
+  },
+  "engines": {
+    "ansible": {
+      "title": "Ansible-Review",
+      "description": "ansible-lint, eingebaute Sicherheitsprüfungen und ein Review durch dein lokales Modell."
+    },
+    "helm": {
+      "title": "Helm-Review",
+      "description": "helm lint und Sicherheitsprüfungen der gerenderten Charts, plus ein Review durch das Modell."
+    },
+    "bio": {
+      "title": "BIO2-Konformitätsprüfung",
+      "description": "Ansible, Helm und OpenShift-Manifeste gegen die Baseline Informatiebeveiliging Overheid (BIO)."
+    },
+    "fixplan": {
+      "title": "Reparaturplan",
+      "description": "Lade alles hoch — Code, Konfiguration, ein Log, einen Stacktrace — und erhalte einen Plan zur Behebung."
+    },
+    "greenlight": {
+      "title": "Grünes Licht für einen PR",
+      "description": "Liest, warum ein Pull- oder Merge-Request rot ist, und schlägt einen geprüften Fix vor (oder pusht ihn)."
+    },
+    "docpipe": {
+      "title": "Dokumentation",
+      "description": "Schreibt Benutzerdokumentation aus Helm-Charts, Manifesten, Ansible und Repos."
+    },
+    "lorekeeper": {
+      "title": "Wissensdatenbank fragen",
+      "description": "Antworten aus deinen eigenen Dokus, Repos und Runbooks, mit den genutzten Textstellen."
+    },
+    "vulnboard": {
+      "title": "Schwachstellen-Board",
+      "description": "Trivy-Befunde für jede App im Cluster, gruppiert nach Base Image."
+    },
+    "pentest": {
+      "title": "Pentest",
+      "description": "Ein Pentest-Harness mit lokaler KI. Nur innerhalb des Scopes, den du vorgibst."
+    },
+    "labscout": {
+      "title": "Netzwerk-Erkundung",
+      "description": "Scannt deine Netze, erkennt die Software und plant Monitoring und NetBox."
+    }
+  },
+  "options": {
+    "use_llm": "Lokales Modell verwenden",
+    "use_lint": "Linter ausführen",
+    "min_severity": "Niedrigste gemeldete Schwere",
+    "fail_on": "Fehlschlag ab Schwere",
+    "goal": "Was soll es nach dem Fix tun?",
+    "push": "Fix auf den Branch pushen",
+    "fast": "Schnellmodus",
+    "dry_run": "Probelauf (keine Modellaufrufe)",
+    "top_k": "Anzahl Textstellen",
+    "demo": "Demodaten (kein Cluster)",
+    "namespaces": "Namespaces (kommagetrennt)",
+    "mode": "Modus",
+    "toolpack": "Werkzeugpaket"
+  }
+}

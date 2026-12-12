@@ -1,0 +1,94 @@
+{
+  "errors": {
+    "unauthorized": "Log in met je terp-token.",
+    "not_found": "Niet gevonden.",
+    "job_not_found": "Deze taak bestaat niet (meer).",
+    "bad_request": "Het verzoek is niet geldig: :detail",
+    "engine_unknown": "Er is geen engine met de naam \":engine\".",
+    "engine_unavailable": "Deze engine kan hier niet draaien: :reason",
+    "input_not_accepted": "Deze engine neemt geen invoer van het type \":kind\".",
+    "too_large": "Het bestand is te groot. De limiet is :max MB.",
+    "queue_full": "De wachtrij is vol. Probeer het over een paar minuten opnieuw.",
+    "pentest_disabled": "Pentest plan en run staan uit. Een beheerder kan ze aanzetten met TERP_ENABLE_PENTEST=true.",
+    "not_cancellable": "Deze taak is al klaar.",
+    "still_running": "Stop de taak voordat je hem verwijdert.",
+    "internal": "Er ging iets mis op de server. Het log heeft de details.",
+    "file_not_found": "Dit rapportbestand bestaat niet."
+  },
+  "status": {
+    "queued": "In de wachtrij",
+    "running": "Bezig",
+    "done": "Klaar",
+    "failed": "Mislukt",
+    "cancelled": "Gestopt"
+  },
+  "areas": {
+    "review": "Review",
+    "review_description": "Controleer Ansible, Helm en BIO2-naleving voordat het in productie komt.",
+    "fix": "Herstellen",
+    "fix_description": "Maak van bevindingen een stappenplan, of een fix op de pull request.",
+    "knowledge": "Docs & kennis",
+    "knowledge_description": "Schrijf documentatie uit code en stel vragen over alles wat je hebt geïndexeerd.",
+    "security": "Beveiliging",
+    "security_description": "Kwetsbaarheden per base image, en pentests binnen een strikte scope.",
+    "discover": "Ontdekken",
+    "discover_description": "Vind wat er in je netwerk draait en plan monitoring en NetBox-gegevens."
+  },
+  "engines": {
+    "ansible": {
+      "title": "Ansible-review",
+      "description": "ansible-lint, ingebouwde beveiligingscontroles en een review door je lokale model."
+    },
+    "helm": {
+      "title": "Helm-review",
+      "description": "helm lint en beveiligingscontroles op de gerenderde charts, plus een review door het model."
+    },
+    "bio": {
+      "title": "BIO2-nalevingscheck",
+      "description": "Ansible, Helm en OpenShift-manifests getoetst aan de Baseline Informatiebeveiliging Overheid."
+    },
+    "fixplan": {
+      "title": "Herstelplan",
+      "description": "Upload wat je wilt — code, config, een log, een stacktrace — en krijg een plan om het op te lossen."
+    },
+    "greenlight": {
+      "title": "Groen licht voor een PR",
+      "description": "Leest waarom een pull- of merge request rood is en stelt een geverifieerde fix voor (of pusht die)."
+    },
+    "docpipe": {
+      "title": "Documentatie",
+      "description": "Schrijft gebruikersdocumentatie uit Helm-charts, manifests, Ansible en repo's."
+    },
+    "lorekeeper": {
+      "title": "Vraag het de kennisbank",
+      "description": "Antwoorden uit je eigen docs, repo's en runbooks, met de passages die gebruikt zijn."
+    },
+    "vulnboard": {
+      "title": "Kwetsbaarhedenbord",
+      "description": "Trivy-bevindingen voor elke app in het cluster, gegroepeerd per base image."
+    },
+    "pentest": {
+      "title": "Pentest",
+      "description": "Een pentest-harnas met lokale AI. Alleen binnen de scope die je opgeeft."
+    },
+    "labscout": {
+      "title": "Netwerkverkenning",
+      "description": "Scant je netwerken, herkent de software en plant monitoring en NetBox."
+    }
+  },
+  "options": {
+    "use_llm": "Gebruik het lokale model",
+    "use_lint": "Draai de linter",
+    "min_severity": "Laagste ernst om te melden",
+    "fail_on": "Mislukt vanaf ernst",
+    "goal": "Wat moet het doen na de fix?",
+    "push": "Push de fix naar de branch",
+    "fast": "Snelle modus",
+    "dry_run": "Proefrun (geen modelaanroepen)",
+    "top_k": "Aantal passages",
+    "demo": "Demodata (geen cluster)",
+    "namespaces": "Namespaces (kommagescheiden)",
+    "mode": "Modus",
+    "toolpack": "Toolpakket"
+  }
+}

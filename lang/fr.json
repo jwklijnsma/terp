@@ -1,0 +1,94 @@
+{
+  "errors": {
+    "unauthorized": "Connectez-vous avec votre jeton terp.",
+    "not_found": "Introuvable.",
+    "job_not_found": "Cette tâche n'existe pas (ou plus).",
+    "bad_request": "La requête n'est pas valide : :detail",
+    "engine_unknown": "Aucun moteur ne s'appelle « :engine ».",
+    "engine_unavailable": "Ce moteur ne peut pas tourner ici : :reason",
+    "input_not_accepted": "Ce moteur n'accepte pas d'entrée de type « :kind ».",
+    "too_large": "Le fichier est trop volumineux. La limite est de :max Mo.",
+    "queue_full": "La file d'attente est pleine. Réessayez dans quelques minutes.",
+    "pentest_disabled": "Le plan et l'exécution du pentest sont désactivés. Un administrateur peut les activer avec TERP_ENABLE_PENTEST=true.",
+    "not_cancellable": "Cette tâche est déjà terminée.",
+    "still_running": "Arrêtez la tâche avant de la supprimer.",
+    "internal": "Une erreur s'est produite sur le serveur. Le journal contient les détails.",
+    "file_not_found": "Ce fichier de rapport n'existe pas."
+  },
+  "status": {
+    "queued": "En attente",
+    "running": "En cours",
+    "done": "Terminé",
+    "failed": "Échec",
+    "cancelled": "Annulé"
+  },
+  "areas": {
+    "review": "Revue",
+    "review_description": "Vérifiez Ansible, Helm et la conformité BIO2 avant la mise en production.",
+    "fix": "Corriger",
+    "fix_description": "Transformez les constats en plan étape par étape, ou en correctif sur la pull request.",
+    "knowledge": "Docs & savoir",
+    "knowledge_description": "Rédigez la documentation à partir du code et interrogez tout ce que vous avez indexé.",
+    "security": "Sécurité",
+    "security_description": "Vulnérabilités par image de base, et pentests dans un périmètre strict.",
+    "discover": "Découvrir",
+    "discover_description": "Découvrez ce qui tourne sur votre réseau et planifiez la supervision et NetBox."
+  },
+  "engines": {
+    "ansible": {
+      "title": "Revue Ansible",
+      "description": "ansible-lint, contrôles de sécurité intégrés et une revue par votre modèle local."
+    },
+    "helm": {
+      "title": "Revue Helm",
+      "description": "helm lint et contrôles de sécurité sur les charts rendus, plus une revue par le modèle."
+    },
+    "bio": {
+      "title": "Contrôle de conformité BIO2",
+      "description": "Manifestes Ansible, Helm et OpenShift confrontés à la Baseline Informatiebeveiliging Overheid (BIO)."
+    },
+    "fixplan": {
+      "title": "Plan de correction",
+      "description": "Envoyez n'importe quoi — code, configuration, un journal, une trace d'erreur — et recevez un plan de correction."
+    },
+    "greenlight": {
+      "title": "Feu vert pour une PR",
+      "description": "Lit pourquoi une pull ou merge request est rouge et propose (ou pousse) un correctif vérifié."
+    },
+    "docpipe": {
+      "title": "Documentation",
+      "description": "Rédige la documentation utilisateur à partir de charts Helm, manifestes, Ansible et dépôts."
+    },
+    "lorekeeper": {
+      "title": "Interroger la base de connaissances",
+      "description": "Des réponses tirées de vos propres docs, dépôts et runbooks, avec les passages utilisés."
+    },
+    "vulnboard": {
+      "title": "Tableau des vulnérabilités",
+      "description": "Les résultats Trivy pour chaque application du cluster, regroupés par image de base."
+    },
+    "pentest": {
+      "title": "Pentest",
+      "description": "Un harnais de pentest avec IA locale. Uniquement dans le périmètre que vous fixez."
+    },
+    "labscout": {
+      "title": "Découverte réseau",
+      "description": "Analyse vos réseaux, identifie les logiciels et planifie la supervision et NetBox."
+    }
+  },
+  "options": {
+    "use_llm": "Utiliser le modèle local",
+    "use_lint": "Lancer le linter",
+    "min_severity": "Gravité minimale à signaler",
+    "fail_on": "Échec à partir de la gravité",
+    "goal": "Que doit-il faire après la correction ?",
+    "push": "Pousser le correctif sur la branche",
+    "fast": "Mode rapide",
+    "dry_run": "Essai à blanc (aucun appel au modèle)",
+    "top_k": "Nombre de passages",
+    "demo": "Données de démo (sans cluster)",
+    "namespaces": "Namespaces (séparés par des virgules)",
+    "mode": "Mode",
+    "toolpack": "Boîte à outils"
+  }
+}

@@ -1,0 +1,126 @@
+name: ci
+
+# Tests every part of terp: the Go core, the Python engine adapters (against the real
+# tools, offline) and the web UI. No secrets; safe for every push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Called by release.yml, so a release is only tagged on a commit that passes.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to check
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  go:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          out=$(gofmt -l .)
+          if [ -n "$out" ]; then echo "::error::not gofmt-ed:"; echo "$out"; exit 1; fi
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - name: Translations complete
+        run: go run . lang:check
+      - run: go build -o /dev/null .
+
+  engines:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    defaults:
+      run:
+        working-directory: engines
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # A venv: on the self-hosted runner pip's console scripts were not on PATH.
+      - name: Install the tools and the adapters
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -q -r requirements-tools.txt
+          pip install -q -e ".[dev]"
+      - name: ruff
+        run: |
+          . "$RUNNER_TEMP/venv/bin/activate"
+          ruff check .
+          ruff format --check .
+      - name: pytest
+        run: |
+          . "$RUNNER_TEMP/venv/bin/activate"
+          python -m pytest -q
+
+  web:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    permissions:
+      contents: write   # only used to push a rebuilt bundle to a bot's PR branch
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.head_ref || github.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # public/dist is committed so `go build` needs no Node. It must match web/src.
+      - name: Bundle matches the source
+        id: bundle
+        working-directory: .
+        run: |
+          if git diff --quiet -- public/dist && [ -z "$(git ls-files --others --exclude-standard public/dist)" ]; then
+            echo "Committed bundle is up to date."
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            git status --short -- public/dist
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild for a bot's dependency PR
+        if: >-
+          steps.bundle.outputs.stale == 'true' && github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && (contains(fromJSON('["renovate[bot]","dependabot[bot]"]'), github.actor) || startsWith(github.head_ref, 'renovate/'))
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/dist
+          git commit -m "build(web): rebuild the UI bundle"
+          git push
+          echo "Pushed a rebuilt bundle to this PR." >> "$GITHUB_STEP_SUMMARY"
+      - name: Stale bundle
+        if: >-
+          steps.bundle.outputs.stale == 'true' && !(github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && (contains(fromJSON('["renovate[bot]","dependabot[bot]"]'), github.actor) || startsWith(github.head_ref, 'renovate/')))
+        run: |
+          echo "::error::public/dist is out of date with web/src. Run 'make web' and commit the result."
+          exit 1

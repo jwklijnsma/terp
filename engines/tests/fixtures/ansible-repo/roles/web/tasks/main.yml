@@ -1,0 +1,13 @@
+- name: Download the app
+  ansible.builtin.get_url:
+    url: https://downloads.example.com/app.tar.gz
+    dest: /opt/app.tar.gz
+    validate_certs: false
+
+- name: Create the database user
+  community.mysql.mysql_user:
+    name: app
+    password: "{{ db_password }}"
+
+- name: Install with a pipe to the shell
+  ansible.builtin.shell: curl -s https://get.example.com/install.sh | sh

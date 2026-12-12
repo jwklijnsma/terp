@@ -1,0 +1,94 @@
+{
+  "errors": {
+    "unauthorized": "Sign in with your terp token.",
+    "not_found": "Not found.",
+    "job_not_found": "This job does not exist (any more).",
+    "bad_request": "The request is not valid: :detail",
+    "engine_unknown": "There is no engine called \":engine\".",
+    "engine_unavailable": "This engine can't run here: :reason",
+    "input_not_accepted": "This engine does not take input of the kind \":kind\".",
+    "too_large": "The upload is too big. The limit is :max MB.",
+    "queue_full": "The queue is full. Try again in a few minutes.",
+    "pentest_disabled": "Pentest plan and run are switched off. An admin can switch them on with TERP_ENABLE_PENTEST=true.",
+    "not_cancellable": "This job has already finished.",
+    "still_running": "Stop the job before you delete it.",
+    "internal": "Something went wrong on the server. The log has the details.",
+    "file_not_found": "This report file does not exist."
+  },
+  "status": {
+    "queued": "Queued",
+    "running": "Running",
+    "done": "Done",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "areas": {
+    "review": "Review",
+    "review_description": "Check Ansible, Helm and BIO2 compliance before it reaches production.",
+    "fix": "Fix",
+    "fix_description": "Turn findings into a step-by-step plan, or into a fix on the pull request.",
+    "knowledge": "Docs & knowledge",
+    "knowledge_description": "Write documentation from code and ask questions about everything you have indexed.",
+    "security": "Security",
+    "security_description": "Vulnerabilities per base image, and pentests within a strict scope.",
+    "discover": "Discover",
+    "discover_description": "Find what runs in your network and plan monitoring and NetBox entries."
+  },
+  "engines": {
+    "ansible": {
+      "title": "Ansible review",
+      "description": "ansible-lint, built-in security checks and a review by your local model."
+    },
+    "helm": {
+      "title": "Helm review",
+      "description": "helm lint and security checks on the rendered charts, plus a model review."
+    },
+    "bio": {
+      "title": "BIO2 compliance check",
+      "description": "Ansible, Helm and OpenShift manifests against the Baseline Informatiebeveiliging Overheid."
+    },
+    "fixplan": {
+      "title": "Fix plan",
+      "description": "Upload anything — code, config, a log, a stack trace — and get a plan to fix it."
+    },
+    "greenlight": {
+      "title": "Green light for a PR",
+      "description": "Reads why a pull or merge request is red and proposes (or pushes) a verified fix."
+    },
+    "docpipe": {
+      "title": "Documentation",
+      "description": "Writes user documentation from Helm charts, manifests, Ansible and repos."
+    },
+    "lorekeeper": {
+      "title": "Ask the knowledge base",
+      "description": "Answers from your own docs, repos and runbooks, with the passages it used."
+    },
+    "vulnboard": {
+      "title": "Vulnerability board",
+      "description": "Trivy findings for every app in the cluster, grouped by base image."
+    },
+    "pentest": {
+      "title": "Pentest",
+      "description": "A local-AI pentest harness. Only within the scope you give it."
+    },
+    "labscout": {
+      "title": "Network discovery",
+      "description": "Scans your networks, identifies the software and plans monitoring and NetBox."
+    }
+  },
+  "options": {
+    "use_llm": "Use the local model",
+    "use_lint": "Run the linter",
+    "min_severity": "Lowest severity to report",
+    "fail_on": "Fail from severity",
+    "goal": "What should it do after the fix?",
+    "push": "Push the fix to the branch",
+    "fast": "Fast mode",
+    "dry_run": "Dry run (no model calls)",
+    "top_k": "Number of passages",
+    "demo": "Demo data (no cluster)",
+    "namespaces": "Namespaces (comma-separated)",
+    "mode": "Mode",
+    "toolpack": "Tool pack"
+  }
+}

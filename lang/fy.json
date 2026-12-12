@@ -1,0 +1,94 @@
+{
+  "errors": {
+    "unauthorized": "Meld dy oan mei dyn terp-token.",
+    "not_found": "Net fûn.",
+    "job_not_found": "Dizze taak bestiet net (mear).",
+    "bad_request": "It fersyk is net jildich: :detail",
+    "engine_unknown": "Der is gjin engine mei de namme \":engine\".",
+    "engine_unavailable": "Dizze engine kin hjir net draaie: :reason",
+    "input_not_accepted": "Dizze engine nimt gjin ynfier fan it type \":kind\".",
+    "too_large": "It bestân is te grut. De limyt is :max MB.",
+    "queue_full": "De wachtrige is fol. Besykje it oer in pear minuten opnij.",
+    "pentest_disabled": "Pentest plan en run steane út. In behearder kin se oansette mei TERP_ENABLE_PENTEST=true.",
+    "not_cancellable": "Dizze taak is al klear.",
+    "still_running": "Stopje de taak foardatst him fuortsmytst.",
+    "internal": "Der gie wat mis op de server. It log hat de details.",
+    "file_not_found": "Dit rapportbestân bestiet net."
+  },
+  "status": {
+    "queued": "Yn de wachtrige",
+    "running": "Dwaande",
+    "done": "Klear",
+    "failed": "Mislearre",
+    "cancelled": "Stoppe"
+  },
+  "areas": {
+    "review": "Review",
+    "review_description": "Kontrolearje Ansible, Helm en BIO2-neilibing foardat it yn produksje komt.",
+    "fix": "Reparearje",
+    "fix_description": "Meitsje fan befinings in stappeplan, of in fix op it pull request.",
+    "knowledge": "Docs & kennis",
+    "knowledge_description": "Skriuw dokumintaasje út koade en stel fragen oer alles watst yndeksearre hast.",
+    "security": "Feiligens",
+    "security_description": "Kwetsberheden per base image, en pentests binnen in strikte scope.",
+    "discover": "Ferkenne",
+    "discover_description": "Fyn wat der yn dyn netwurk draait en plan monitoring en NetBox-gegevens."
+  },
+  "engines": {
+    "ansible": {
+      "title": "Ansible-review",
+      "description": "ansible-lint, ynboude feiligenskontrôles en in review troch dyn lokale model."
+    },
+    "helm": {
+      "title": "Helm-review",
+      "description": "helm lint en feiligenskontrôles op de rendere charts, plus in review troch it model."
+    },
+    "bio": {
+      "title": "BIO2-neilibingskontrôle",
+      "description": "Ansible, Helm en OpenShift-manifesten tsjin de Baseline Informatiebeveiliging Overheid."
+    },
+    "fixplan": {
+      "title": "Reparaasjeplan",
+      "description": "Laad op watst wolst — koade, konfiguraasje, in log, in stacktrace — en krij in plan om it op te lossen."
+    },
+    "greenlight": {
+      "title": "Grien ljocht foar in PR",
+      "description": "Lêst wêrom't in pull- of merge request read is en stelt in kontrolearre fix foar (of pusht dy)."
+    },
+    "docpipe": {
+      "title": "Dokumintaasje",
+      "description": "Skriuwt brûkersdokumintaasje út Helm-charts, manifesten, Ansible en repo's."
+    },
+    "lorekeeper": {
+      "title": "Freegje it de kennisbank",
+      "description": "Antwurden út dyn eigen docs, repo's en runbooks, mei de passaazjes dy't brûkt binne."
+    },
+    "vulnboard": {
+      "title": "Kwetsberhedenboerd",
+      "description": "Trivy-befinings foar elke app yn it kluster, groepearre per base image."
+    },
+    "pentest": {
+      "title": "Pentest",
+      "description": "In pentest-harnas mei lokale AI. Allinnich binnen de scope dy'st opjoust."
+    },
+    "labscout": {
+      "title": "Netwurkferkenning",
+      "description": "Skent dyn netwurken, werkent de software en plant monitoring en NetBox."
+    }
+  },
+  "options": {
+    "use_llm": "Brûk it lokale model",
+    "use_lint": "Draai de linter",
+    "min_severity": "Leechste earnst om te melden",
+    "fail_on": "Mislearre fan earnst ôf",
+    "goal": "Wat moat it dwaan nei de fix?",
+    "push": "Push de fix nei de branch",
+    "fast": "Flugge modus",
+    "dry_run": "Proefrin (gjin modelfragen)",
+    "top_k": "Oantal passaazjes",
+    "demo": "Demodata (gjin kluster)",
+    "namespaces": "Namespaces (mei komma's skieden)",
+    "mode": "Modus",
+    "toolpack": "Arkpakket"
+  }
+}
