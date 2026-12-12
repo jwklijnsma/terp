@@ -1,7 +1,7 @@
 # The tools terp drives, pinned to a commit of each project. Renovate bumps the refs.
 # Build with: pip install -r engines/requirements-tools.txt ./engines
 ansreview[lint] @ git+https://github.com/jwklijnsma/ansreview@1b09c87e1cc2d9c9e0aac8fe336155fbdaaf8770
-helmreview @ git+https://github.com/jwklijnsma/helmreview@bdbb294cefe30c62a3193374df4286e0fda5df9e
+helmreview @ git+https://github.com/jwklijnsma/helmreview@a5fd2e6fb55d278de89c5b70704f729edef7b5bc
 fixplan @ git+https://github.com/jwklijnsma/fixplan@82a85035601d84f5c88af2f22edc614df49be3ec
 greenlight @ git+https://github.com/jwklijnsma/greenlight@ba3fcbd1eb8f2eb39258d4eaeff20ab11eb7e42b
 docpipe @ git+https://github.com/jwklijnsma/docpipe@078947830d02ac7d3303cdb147fc5dc74fb54d79
