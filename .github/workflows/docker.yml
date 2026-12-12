@@ -38,7 +38,7 @@ permissions:
 
 jobs:
   image:
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    runs-on: ${{ vars.TERP_RUNNER == 'self-hosted' && !github.event.pull_request.head.repo.fork && fromJSON('["self-hosted","projects"]') || 'ubuntu-latest' }}
     timeout-minutes: 90
     permissions:
       contents: read
