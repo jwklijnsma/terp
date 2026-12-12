@@ -1,0 +1,25 @@
+# Podman Quadlet: ~/.config/containers/systemd/terp.container
+# Settings in ~/.config/terp/terp.env (see terp.env.example).
+[Unit]
+Description=terp - local-AI review, fix, docs, security and discovery
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=ghcr.io/jwklijnsma/terp:latest
+ContainerName=terp
+PublishPort=127.0.0.1:8080:8080
+EnvironmentFile=%h/.config/terp/terp.env
+Volume=terp-data:/data
+Volume=%h/git:/repos:ro
+AddHost=host.docker.internal:host-gateway
+AutoUpdate=registry
+HealthCmd=python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4)"
+HealthInterval=30s
+
+[Service]
+Restart=on-failure
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

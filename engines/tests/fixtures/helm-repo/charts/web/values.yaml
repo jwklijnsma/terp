@@ -1,0 +1,7 @@
+image:
+  repository: registry.example.com/web
+  tag: latest
+database:
+  password: Sup3rSecret
+securityContext:
+  privileged: true

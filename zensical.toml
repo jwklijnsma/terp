@@ -1,0 +1,85 @@
+# terp documentation - built with Zensical (https://zensical.org)
+#   pip install -r requirements-docs.txt
+#   zensical serve            # preview on http://localhost:8000
+#   zensical build --strict   # what CI runs
+
+[project]
+site_name = "terp"
+site_description = "Review, fix, document, secure and discover your infrastructure with a local model - one app, five languages"
+site_url = "https://jwklijnsma.github.io/terp/"
+repo_url = "https://github.com/jwklijnsma/terp"
+repo_name = "jwklijnsma/terp"
+edit_uri = "edit/main/docs/"
+copyright = "terp - MIT licensed"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    { "Install" = "getting-started/install.md" },
+    { "Configuration" = "getting-started/configuration.md" },
+  ] },
+  { "Using terp" = [
+    { "Web UI" = "usage/web-ui.md" },
+    { "The engines" = "usage/engines.md" },
+    { "Languages" = "usage/languages.md" },
+    { "HTTP API" = "usage/api.md" },
+  ] },
+  { "Troubleshooting" = "troubleshooting.md" },
+  { "Reference" = [
+    { "How it works" = "reference/architecture.md" },
+    { "Security" = "reference/security.md" },
+    { "Development" = "reference/development.md" },
+    { "Releases and updates" = "reference/releases.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.theme.icon]
+logo = "material/home-variant"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "green"
+accent = "light green"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "green"
+accent = "light green"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.snippets = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

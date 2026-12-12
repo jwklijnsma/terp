@@ -1,0 +1,19 @@
+# docker compose up -d   (put TERP_TOKEN in a .env file next to this one)
+services:
+  terp:
+    image: ghcr.io/jwklijnsma/terp:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      TERP_TOKEN: ${TERP_TOKEN:?set TERP_TOKEN in .env}
+      TERP_OLLAMA_SERVERS: "gpu-a=http://192.168.1.20:11434,gpu-b=http://192.168.1.21:11434"
+      TERP_WORKERS: "2"
+    volumes:
+      - terp-data:/data
+      - ~/git:/repos:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  terp-data:

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "labels": ["dependencies"],
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 10,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions pinned in Dockerfile ARGs with a '# renovate:' comment above them",
+      "managerFilePatterns": ["/(^|/)(Dockerfile|Containerfile)$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "The engine projects, pinned to a commit of their main branch",
+      "managerFilePatterns": ["/^engines/requirements-tools\\.txt$/"],
+      "matchStrings": [
+        "(?<depName>[A-Za-z0-9_.-]+)(\\[[^\\]]*\\])? @ git\\+(?<packageName>https://github\\.com/[^@\\s]+)@(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "datasourceTemplate": "git-refs",
+      "currentValueTemplate": "main"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "helm/helm tags are vX.Y.Z; the Dockerfile ARG has no v",
+      "matchDepNames": ["helm/helm"],
+      "extractVersion": "^v(?<version>.+)$"
+    },
+    {
+      "description": "aquasecurity/trivy tags are vX.Y.Z; the Dockerfile ARG has no v",
+      "matchDepNames": ["aquasecurity/trivy"],
+      "extractVersion": "^v(?<version>.+)$"
+    },
+    {
+      "description": "The engines: one PR for all of them, merged when the tests pass",
+      "matchFileNames": ["engines/requirements-tools.txt"],
+      "groupName": "terp engines",
+      "automerge": true
+    },
+    {
+      "description": "The web UI's npm packages: one PR for all minor and patch bumps",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "web UI dependencies"
+    },
+    {
+      "description": "GitHub Actions: one PR for all minor and patch bumps",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "The docs site (requirements-docs.txt)",
+      "matchFileNames": ["requirements-docs.txt"],
+      "commitMessageTopic": "docs dependency {{depName}}"
+    }
+  ]
+}

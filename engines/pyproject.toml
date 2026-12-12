@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terp-engines"
+description = "Adapters that let terp run ansreview, helmreview, fixplan, greenlight, docpipe, lorekeeper, vulnboard, PenLocal-lite, labscout and the BIO2 check"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["PyYAML>=6.0"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.dynamic]
+version = { attr = "terp_engines.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["src/terp_engines/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

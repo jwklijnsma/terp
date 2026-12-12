@@ -1,0 +1,3 @@
+2026-12-01 10:00:01 INFO starting web
+2026-12-01 10:00:02 ERROR connection refused: db:5432
+2026-12-01 10:00:03 ERROR retry 1/3 failed
