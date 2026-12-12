@@ -42,6 +42,8 @@ func (d *Deps) Info(w http.ResponseWriter, r *http.Request) {
 		"name":          "terp",
 		"version":       d.Config.Version,
 		"auth":          !d.Config.AuthDisabled,
+		"sso":           d.Config.SSOEnabled(),
+		"user":          middleware.SSOUser(r.Context()),
 		"languages":     langs,
 		"default_lang":  d.Lang.FromRequest(r),
 		"max_upload_mb": d.Config.MaxUploadMB,

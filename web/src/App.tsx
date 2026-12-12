@@ -42,7 +42,7 @@ export function App() {
       .info()
       .then((i) => {
         setInfo(i);
-        setAuthed(!i.auth || getToken() !== "");
+        setAuthed(!i.auth || !!i.user || getToken() !== "");
         let saved = false;
         try {
           saved = localStorage.getItem("terp.lang") !== null;
@@ -112,7 +112,7 @@ export function App() {
         jobs={jobs}
         onJobs={() => setDrawer(true)}
         onSignOut={
-          info.auth
+          info.auth && !info.user
             ? () => {
                 setToken("");
                 setAuthed(false);

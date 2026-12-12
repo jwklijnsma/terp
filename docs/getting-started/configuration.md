@@ -20,6 +20,8 @@ message, instead of failing halfway through a job.
 | `TERP_LANG` | `en` | Fallback language when the browser asks for none of the five. |
 | `TERP_ENABLE_PENTEST` | off | Allows PenLocal-lite **plan** and **run**. Demo mode always works. |
 | `TERP_PYTHON` | `python3` | Interpreter with `terp_engines` installed. |
+| `TERP_TRUSTED_PROXIES` | — | Reverse proxies (IPs or CIDRs, comma separated) that may sign users in with `TERP_SSO_HEADER`. Setting it turns single sign-on on. |
+| `TERP_SSO_HEADER` | `X-authentik-username` | Header with the signed-in user, set by the proxy's forward auth. |
 
 ## Ollama servers
 
@@ -31,6 +33,24 @@ terp checks every server (cached for 30 seconds). A job goes to the server you p
 in the form; with **Automatic** it goes to the first one that answers. When none
 answers the job still runs: the reviewers then do their rule-based checks only, and
 the log says so.
+
+## Single sign-on
+
+Put terp behind a reverse proxy with forward auth (authentik, Authelia,
+oauth2-proxy) and tell terp which proxy to trust:
+
+```bash
+TERP_TRUSTED_PROXIES=192.168.1.5          # the proxy, as terp sees it connect
+TERP_SSO_HEADER=X-authentik-username      # the default; X-Forwarded-User for oauth2-proxy
+```
+
+A request whose connection comes from a trusted proxy and carries the header is
+signed in as that user: no token screen, and the top bar shows the name. terp checks
+the connecting address itself, not `X-Forwarded-For`, and drops the header from
+everyone else, so a client that talks to terp directly can't fake it. The token
+keeps working for scripts and for direct access. Only publish terp's port where the
+proxy is the one way in, or a client that can reach the proxy's address could
+pretend to be it.
 
 ## Settings of the engines themselves
 

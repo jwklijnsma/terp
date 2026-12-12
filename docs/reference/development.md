@@ -26,3 +26,10 @@ make docker     # the image, as terp:dev
    `ENGINES` and `REQUIRED`.
 4. Pin the tool in `engines/requirements-tools.txt`.
 5. Tests: one in `engines/tests/`, and the Go registry test lists engine ids.
+
+## CI runners
+
+The workflows run on GitHub's own runners (`ubuntu-latest`). To use the self-hosted
+`projects` runner instead, register it for this repository and set the repository
+variable `TERP_RUNNER` to `self-hosted` (Settings → Secrets and variables → Actions →
+Variables). Pull requests from forks always use GitHub's runners.
