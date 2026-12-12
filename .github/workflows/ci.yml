@@ -53,7 +53,7 @@ jobs:
           ref: ${{ inputs.ref }}
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       # A venv: on the self-hosted runner pip's console scripts were not on PATH.
       - name: Install the tools and the adapters
         run: |
