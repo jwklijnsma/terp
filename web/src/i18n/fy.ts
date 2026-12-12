@@ -8,6 +8,7 @@ const fy: Messages = {
   "nav.settings": "Ynstellings",
   "nav.language": "Taal",
   "nav.signout": "Ofmelde",
+  "nav.sso_user": "Oanmeld fia single sign-on",
 
   "login.title": "Oanmelde",
   "login.help": "Plak it token út TERP_TOKEN. It bliuwt allinnich yn dit ljepblêd.",

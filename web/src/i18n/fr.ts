@@ -7,6 +7,7 @@ const fr: Messages = {
   "nav.settings": "Paramètres",
   "nav.language": "Langue",
   "nav.signout": "Se déconnecter",
+  "nav.sso_user": "Connecté via l’authentification unique",
 
   "login.title": "Connexion",
   "login.help": "Collez le jeton de TERP_TOKEN. Il reste uniquement dans cet onglet.",
