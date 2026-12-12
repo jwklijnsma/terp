@@ -9,7 +9,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"log/slog"
+	"net"
 	"net/http"
+	"net/netip"
 	"runtime/debug"
 	"strings"
 	"time"
@@ -17,7 +19,10 @@ import (
 
 type ctxKey int
 
-const requestIDKey ctxKey = iota
+const (
+	requestIDKey ctxKey = iota
+	ssoUserKey
+)
 
 // Chain applies middleware so the first one listed runs first.
 func Chain(h http.Handler, mw ...func(http.Handler) http.Handler) http.Handler {
@@ -118,13 +123,62 @@ func SecurityHeaders(next http.Handler) http.Handler {
 	})
 }
 
+// SSO signs a request in as the user in header, but only when the TCP peer is one
+// of the trusted proxies. From any other peer the header is removed, so nothing
+// further down can trust it. The peer is r.RemoteAddr, never X-Forwarded-For.
+func SSO(trusted []netip.Prefix, header string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		if header == "" || len(trusted) == 0 {
+			return next
+		}
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			user := strings.TrimSpace(r.Header.Get(header))
+			if user != "" && peerTrusted(r.RemoteAddr, trusted) && saneUser(user) {
+				r = r.WithContext(context.WithValue(r.Context(), ssoUserKey, user))
+			} else {
+				r.Header.Del(header)
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// SSOUser returns the user a trusted proxy signed in, or "".
+func SSOUser(ctx context.Context) string {
+	u, _ := ctx.Value(ssoUserKey).(string)
+	return u
+}
+
+func peerTrusted(remote string, trusted []netip.Prefix) bool {
+	host, _, err := net.SplitHostPort(remote)
+	if err != nil {
+		host = remote
+	}
+	a, err := netip.ParseAddr(host)
+	if err != nil {
+		return false
+	}
+	a = a.Unmap()
+	for _, p := range trusted {
+		if p.Contains(a) {
+			return true
+		}
+	}
+	return false
+}
+
+func saneUser(u string) bool {
+	return len(u) <= 256 && !strings.ContainsAny(u, "\r\n\t\x00")
+}
+
 // Auth requires "Authorization: Bearer <token>" on /api/ routes, except the public
-// ones. With token "" (TERP_AUTH=none) everything is open.
+// ones. With token "" (TERP_AUTH=none) everything is open. A request that SSO
+// signed in needs no token.
 func Auth(token string, public map[string]bool, msg func(r *http.Request) string) func(http.Handler) http.Handler {
 	want := []byte(token)
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if token == "" || !strings.HasPrefix(r.URL.Path, "/api/") || public[r.URL.Path] {
+			if token == "" || !strings.HasPrefix(r.URL.Path, "/api/") || public[r.URL.Path] || SSOUser(r.Context()) != "" {
 				next.ServeHTTP(w, r)
 				return
 			}

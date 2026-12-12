@@ -32,21 +32,28 @@ permissions:
 
 jobs:
   renovate:
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","projects"]') }}
+    runs-on: ${{ vars.TERP_RUNNER == 'self-hosted' && !github.event.pull_request.head.repo.fork && fromJSON('["self-hosted","projects"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
+      # Without the secret this workflow does nothing (and stays green): the Renovate
+      # app, when installed on the repository, opens the update PRs instead.
       - name: Check the token
+        id: token
         env:
           TOKEN: ${{ secrets.RENOVATE_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::error::Add the RENOVATE_TOKEN secret first (see the top of .github/workflows/renovate.yml)."
-            exit 1
+            echo "::notice::RENOVATE_TOKEN is not set; skipping (see the top of .github/workflows/renovate.yml)."
+            echo "set=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "set=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v7
+        if: steps.token.outputs.set == 'true'
 
       - uses: renovatebot/github-action@v48.0.2
+        if: steps.token.outputs.set == 'true'
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
         env:
