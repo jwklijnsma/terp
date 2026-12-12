@@ -28,7 +28,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}"
 # ---------------------------------------------------------------- helm (helmreview renders charts with it)
 FROM python:${PYTHON_VERSION}-slim AS helm
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=4.3.2
+ARG HELM_VERSION=4.3.3
 ARG TARGETARCH
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
