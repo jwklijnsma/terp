@@ -1,0 +1,20 @@
+# Go
+/terp
+/storage/
+*.test
+coverage.out
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# web UI source deps; the built bundle in public/dist IS committed
+web/node_modules/
+
+# docs site (zensical build)
+/site/
+.cache/
+build/
