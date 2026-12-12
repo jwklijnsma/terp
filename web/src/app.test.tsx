@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Counts, FindingsView, SevBar, StatusBadge } from "./components";
 import { I18nProvider, LANGS, MESSAGES, pickLang, translate, type Lang } from "./i18n";
-import type { Finding, Job } from "./types";
+import { Topbar } from "./shell";
+import type { Finding, Info, Job } from "./types";
 import { duration, filterFindings, inputLabel, parseNetworks, parseRoute, sortFindings, where } from "./util";
 
 const codes = LANGS.map((l) => l.code);
@@ -133,5 +134,19 @@ describe("components", () => {
     expect(html).toContain("bg-high");
     expect(html).toContain("bg-low");
     expect(html).not.toContain("bg-critical");
+  });
+});
+
+describe("single sign-on", () => {
+  const info: Info = { name: "terp", version: "t", auth: true, languages: [], default_lang: "en", max_upload_mb: 1 };
+  it("shows the signed-in user from the proxy", () => {
+    const html = render("nl", <Topbar info={{ ...info, sso: true, user: "jan" }} servers={[]} jobs={[]} onJobs={() => {}} />);
+    expect(html).toContain(">jan<");
+    expect(html).toContain("Aangemeld via single sign-on");
+    expect(html).not.toContain("Afmelden");
+  });
+  it("keeps sign out for token users", () => {
+    const html = render("en", <Topbar info={info} servers={[]} jobs={[]} onJobs={() => {}} onSignOut={() => {}} />);
+    expect(html).toContain("Sign out");
   });
 });
