@@ -3,7 +3,7 @@ import { LANGS, useI18n } from "../i18n";
 export function Settings({ version }: { version: string }) {
   const { t, lang, setLang } = useI18n();
   return (
-    <div className="settings">
+    <div className="page settings">
       <h1>{t("settings.title")}</h1>
       <section className="panel">
         <h3>{t("nav.language")}</h3>

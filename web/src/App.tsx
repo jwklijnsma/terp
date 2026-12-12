@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, getToken, setApiLang, setToken, setUnauthorizedHandler } from "./api";
-import { Logo } from "./components";
-import { isLang, LANGS, useI18n } from "./i18n";
-import { Dashboard } from "./pages/Dashboard";
-import { JobDetail } from "./pages/JobDetail";
-import { Jobs } from "./pages/Jobs";
+import { usePoll } from "./components";
+import { isLang, useI18n } from "./i18n";
+import { EnginePage } from "./pages/Engine";
 import { Login } from "./pages/Login";
-import { NewJob } from "./pages/NewJob";
+import { Overview } from "./pages/Overview";
 import { Settings } from "./pages/Settings";
-import type { EnginesResponse, Info, ServerStatus } from "./types";
-import { parseRoute } from "./util";
+import { JobsDrawer, Sidebar, Topbar } from "./shell";
+import type { EnginesResponse, Info, Job, ServerStatus } from "./types";
+import { isActive, parseRoute } from "./util";
 
 function useHashRoute(): string[] {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
@@ -29,9 +28,10 @@ export function App() {
   const [authed, setAuthed] = useState(false);
   const [engines, setEngines] = useState<EnginesResponse | null>(null);
   const [servers, setServers] = useState<ServerStatus[]>([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [drawer, setDrawer] = useState(false);
 
   setApiLang(lang);
-
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -43,7 +43,6 @@ export function App() {
       .then((i) => {
         setInfo(i);
         setAuthed(!i.auth || getToken() !== "");
-        // First visit without a saved choice: take the server's pick from Accept-Language.
         let saved = false;
         try {
           saved = localStorage.getItem("terp.lang") !== null;
@@ -56,67 +55,76 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const loadEngines = useCallback(() => {
-    api.engines(lang).then(setEngines).catch(() => {});
+  const loadJobs = useCallback(() => {
+    api.jobs({ limit: 300 }).then((r) => setJobs(r.jobs)).catch(() => {});
+  }, []);
+  const loadServers = useCallback(() => {
     api.servers().then((r) => setServers(r.servers)).catch(() => {});
-  }, [lang]);
+  }, []);
+
   useEffect(() => {
-    if (authed) loadEngines();
-  }, [authed, loadEngines]);
+    if (!authed) return;
+    api.engines(lang).then(setEngines).catch(() => {});
+  }, [authed, lang]);
+  useEffect(() => {
+    if (!authed) return;
+    loadJobs();
+    loadServers();
+  }, [authed, loadJobs, loadServers]);
+  const busy = jobs.some(isActive);
+  usePoll(loadJobs, busy ? 2500 : 10000, authed);
+  usePoll(loadServers, 30000, authed);
 
   if (offline) return <div className="alert error center">{t("error.offline")}</div>;
   if (!info) return <div className="muted center">{t("common.loading")}</div>;
   if (!authed) return <Login onDone={() => setAuthed(true)} />;
 
-  const [page, arg] = route;
-  let body;
-  if (page === "new" && arg) body = <NewJob engines={engines} id={arg} maxUploadMb={info.max_upload_mb} servers={servers} />;
-  else if (page === "jobs" && arg) body = <JobDetail id={arg} engines={engines} />;
-  else if (page === "jobs") body = <Jobs engines={engines} />;
-  else if (page === "settings") body = <Settings version={info.version} />;
-  else body = <Dashboard engines={engines} />;
+  // routes: #/  #/e/<engine>[/<job>]  #/settings   (old #/jobs/<id> links still work)
+  let [page, arg, arg2] = route;
+  if (page === "jobs" && arg) {
+    const j = jobs.find((x) => x.id === arg);
+    if (j) [page, arg, arg2] = ["e", j.engine, j.id];
+  }
+  const engine = page === "e" ? engines?.engines.find((e) => e.id === arg) : undefined;
 
-  const nav = (href: string, label: string, active: boolean) => (
-    <a href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
-      {label}
-    </a>
-  );
+  let body;
+  if (page === "settings") body = <Settings version={info.version} />;
+  else if (page === "e" && engines && engine)
+    body = (
+      <EnginePage
+        engines={engines}
+        engine={engine}
+        jobId={arg2}
+        runs={jobs.filter((j) => j.engine === engine.id)}
+        servers={servers}
+        maxUploadMb={info.max_upload_mb}
+        onStarted={loadJobs}
+      />
+    );
+  else if (page === "e" && engines) body = <p className="alert error">{t("job.not_found")}</p>;
+  else body = <Overview engines={engines} jobs={jobs} servers={servers} />;
 
   return (
-    <>
-      <header className="top">
-        <a className="brand" href="#/">
-          <Logo /> terp
-        </a>
-        <nav>
-          {nav("#/", t("nav.dashboard"), !page || page === "new")}
-          {nav("#/jobs", t("nav.jobs"), page === "jobs")}
-          {nav("#/settings", t("nav.settings"), page === "settings")}
-        </nav>
-        <div className="spacer" />
-        <select className="lang-select" value={lang} onChange={(e) => isLang(e.target.value) && setLang(e.target.value)} aria-label={t("nav.language")}>
-          {LANGS.map((l) => (
-            <option key={l.code} value={l.code}>
-              {l.code.toUpperCase()} · {l.name}
-            </option>
-          ))}
-        </select>
-        {info.auth && (
-          <button
-            className="link"
-            onClick={() => {
-              setToken("");
-              setAuthed(false);
-            }}
-          >
-            {t("nav.signout")}
-          </button>
-        )}
-      </header>
-      <main>{body}</main>
-      <footer className="muted small">
-        terp {info.version} · {t("app.tagline")}
-      </footer>
-    </>
+    <div className="shell">
+      <Topbar
+        info={info}
+        servers={servers}
+        jobs={jobs}
+        onJobs={() => setDrawer(true)}
+        onSignOut={
+          info.auth
+            ? () => {
+                setToken("");
+                setAuthed(false);
+              }
+            : undefined
+        }
+      />
+      <div className="body">
+        <Sidebar engines={engines} jobs={jobs} current={page === "e" ? (arg ?? "") : page === "settings" ? "settings" : ""} />
+        <main>{body}</main>
+      </div>
+      <JobsDrawer open={drawer} onClose={() => setDrawer(false)} jobs={jobs} engines={engines} onChanged={loadJobs} />
+    </div>
   );
 }

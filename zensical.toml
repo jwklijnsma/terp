@@ -19,6 +19,7 @@ nav = [
     { "Configuration" = "getting-started/configuration.md" },
   ] },
   { "Using terp" = [
+    { "Web UI" = "usage/web-ui.md" },
     { "The engines" = "usage/engines.md" },
     { "Languages" = "usage/languages.md" },
     { "HTTP API" = "usage/api.md" },

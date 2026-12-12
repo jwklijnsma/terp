@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Counts, FindingsTable, StatusBadge } from "./components";
+import { Counts, FindingsView, SevBar, StatusBadge } from "./components";
 import { I18nProvider, LANGS, MESSAGES, pickLang, translate, type Lang } from "./i18n";
 import type { Finding, Job } from "./types";
 import { duration, filterFindings, inputLabel, parseNetworks, parseRoute, sortFindings, where } from "./util";
@@ -99,23 +99,39 @@ describe("components", () => {
     }
   });
 
-  it("renders findings in Frisian, sorted, without turning text into HTML", () => {
-    const html = render("fy", <FindingsTable findings={[...[{ rule: "X1", severity: "low", message: "<img src=x onerror=alert(1)>" } as Finding], { rule: "X2", severity: "critical", message: "geheim" }]} />);
+  const counts = { critical: 1, high: 0, medium: 0, low: 1, info: 0 };
+  it("renders findings in Frisian, grouped by file, without turning text into HTML", () => {
+    const fs: Finding[] = [
+      { rule: "X1", severity: "low", message: "<img src=x onerror=alert(1)>", file: "b.yml", line: 4, source: "static" },
+      { rule: "X2", severity: "critical", message: "geheim", file: "a.yml", line: 2, source: "model" },
+    ];
+    const html = render("fy", <FindingsView findings={fs} counts={counts} />);
     expect(html).toContain("Kritysk");
-    expect(html).toContain("Earnst");
-    expect(html.indexOf("X2")).toBeLessThan(html.indexOf("X1"));
+    expect(html).toContain("Per bestân");
+    expect(html).toContain("L2");
+    expect(html.indexOf("a.yml")).toBeLessThan(html.indexOf("b.yml"));
+    expect(html).toContain("model"); // a source filter, because there are two sources
     expect(html).not.toContain("<img");
     expect(html).toContain("&lt;img");
   });
 
-  it("shows an empty state", () => {
-    expect(render("de", <FindingsTable findings={[]} />)).toContain("Keine Befunde.");
+  it("shows an empty state with zero tiles", () => {
+    const html = render("de", <FindingsView findings={[]} counts={{ critical: 0, high: 0, medium: 0, low: 0, info: 0 }} />);
+    expect(html).toContain("Keine Befunde.");
+    expect(html).toContain("Kritisch");
+  });
+
+  it("draws a severity bar in proportion", () => {
+    const html = renderToStaticMarkup(<SevBar counts={{ critical: 1, high: 3, medium: 0, low: 0, info: 0 }} />);
+    expect(html).toContain("flex-grow:1");
+    expect(html).toContain("flex-grow:3");
+    expect(html).not.toContain("bg-medium");
   });
 
   it("shows only non-zero counts", () => {
     const html = render("en", <Counts counts={{ critical: 0, high: 2, medium: 0, low: 1, info: 0 }} />);
-    expect(html).toContain("sev-high");
-    expect(html).toContain("sev-low");
-    expect(html).not.toContain("sev-critical");
+    expect(html).toContain("bg-high");
+    expect(html).toContain("bg-low");
+    expect(html).not.toContain("bg-critical");
   });
 });
