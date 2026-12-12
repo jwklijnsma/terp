@@ -63,3 +63,42 @@ func TestLoadDefaultsAndValidation(t *testing.T) {
 		t.Fatal("TERP_ENABLE_PENTEST=yes should enable it")
 	}
 }
+
+func TestSSOConfig(t *testing.T) {
+	t.Setenv("TERP_TOKEN", "a-token-that-is-long-enough")
+	t.Setenv("TERP_DATA_DIR", t.TempDir())
+	t.Setenv("TERP_OLLAMA_SERVERS", "http://127.0.0.1:11434")
+	if c, err := Load("x"); err != nil || c.SSOEnabled() {
+		t.Fatalf("SSO should be off by default: %v", err)
+	}
+
+	t.Setenv("TERP_SSO_HEADER", "X-Remote-User")
+	if _, err := Load("x"); err == nil || !strings.Contains(err.Error(), "TERP_TRUSTED_PROXIES") {
+		t.Fatalf("a header without trusted proxies must fail, got %v", err)
+	}
+	t.Setenv("TERP_SSO_HEADER", "")
+
+	t.Setenv("TERP_TRUSTED_PROXIES", "192.168.1.10, 10.9.0.0/16")
+	c, err := Load("x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.SSOEnabled() || c.SSOHeader != "X-authentik-username" || len(c.TrustedProxies) != 2 {
+		t.Fatalf("SSO config: %+v", c)
+	}
+
+	t.Setenv("TERP_TRUSTED_PROXIES", "not-an-ip")
+	if _, err := Load("x"); err == nil {
+		t.Fatal("a bad proxy address should fail")
+	}
+}
+
+func TestParsePrefixes(t *testing.T) {
+	ps, err := ParsePrefixes("192.168.1.10,::ffff:192.168.1.11,fd00::/8, ")
+	if err != nil || len(ps) != 3 {
+		t.Fatalf("got %v %v", ps, err)
+	}
+	if ps[0].Bits() != 32 || ps[1].Bits() != 32 || ps[2].Bits() != 8 {
+		t.Fatalf("bits: %v", ps)
+	}
+}

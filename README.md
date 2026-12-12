@@ -51,6 +51,8 @@ browser / API ─► Go core (UI, API, auth, queue, inputs, Ollama choice)
 - **Engines**: the original, tested Python tools, pinned per commit, behind small
   adapters that turn every report into one format.
 - **Web UI**: React, embedded in the binary.
+- **Sign-in**: a token, or single sign-on through a trusted reverse proxy with forward
+  auth (authentik and friends), see the configuration docs.
 - **Stable**: jobs survive restarts, cancels stop whole process trees, panics are
   contained, uploads are unpacked safely, and every part has tests.
 

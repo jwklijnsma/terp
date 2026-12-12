@@ -415,3 +415,38 @@ func TestServersEndpoint(t *testing.T) {
 		t.Fatalf("job ran on %q, want the live server", got.Server)
 	}
 }
+
+func TestSSOBehindTrustedProxy(t *testing.T) {
+	sso := func(proxy string) func(*config.Config) {
+		return func(c *config.Config) {
+			c.TrustedProxies, _ = config.ParsePrefixes(proxy)
+			c.SSOHeader = "X-authentik-username"
+		}
+	}
+	// the test client connects from 127.0.0.1, so here it is the trusted proxy
+	h := setup(t, sso("127.0.0.1"))
+	noToken := map[string]string{"Authorization": "", "X-authentik-username": "jan"}
+	if resp, b := h.do("GET", "/api/v1/jobs", nil, noToken); resp.StatusCode != http.StatusOK {
+		t.Fatalf("SSO user without token: %d %s", resp.StatusCode, b)
+	}
+	var info struct {
+		SSO  bool   `json:"sso"`
+		User string `json:"user"`
+	}
+	_, b := h.do("GET", "/api/v1/info", nil, noToken)
+	if err := json.Unmarshal(b, &info); err != nil || !info.SSO || info.User != "jan" {
+		t.Fatalf("info: %s", b)
+	}
+	if resp, _ := h.do("GET", "/api/v1/jobs", nil, map[string]string{"Authorization": ""}); resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("no header and no token must be 401, got %d", resp.StatusCode)
+	}
+
+	// from a peer that is not the proxy the header counts for nothing
+	other := setup(t, sso("192.168.1.10"))
+	if resp, _ := other.do("GET", "/api/v1/jobs", nil, noToken); resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("spoofed header from an untrusted peer: got %d", resp.StatusCode)
+	}
+	if resp, _ := other.do("GET", "/api/v1/jobs", nil, nil); resp.StatusCode != http.StatusOK {
+		t.Fatal("the token must still work when SSO is on")
+	}
+}
