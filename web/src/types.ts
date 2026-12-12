@@ -110,6 +110,10 @@ export interface Info {
   name: string;
   version: string;
   auth: boolean;
+  /** single sign-on through a trusted reverse proxy is configured */
+  sso?: boolean;
+  /** user the proxy signed in; "" or missing = use the token */
+  user?: string;
   languages: { code: string; name: string }[];
   default_lang: string;
   max_upload_mb: number;
