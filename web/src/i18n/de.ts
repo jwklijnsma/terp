@@ -7,6 +7,7 @@ const de: Messages = {
   "nav.settings": "Einstellungen",
   "nav.language": "Sprache",
   "nav.signout": "Abmelden",
+  "nav.sso_user": "Über Single Sign-on angemeldet",
 
   "login.title": "Anmelden",
   "login.help": "Füge das Token aus TERP_TOKEN ein. Es bleibt nur in diesem Browser-Tab.",
