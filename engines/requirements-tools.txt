@@ -7,5 +7,5 @@ greenlight @ git+https://github.com/jwklijnsma/greenlight@f86d354af0be38afa90f69
 docpipe @ git+https://github.com/jwklijnsma/docpipe@e5cb6ecb77451e30941d0d6153c182f4519f4049
 lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@170147cd3943f9dc35b82f65d9e875b85159d941
 vulnboard @ git+https://github.com/jwklijnsma/vulnboard@b8df081ff2884f5a1f499a98334698f8d8340c1f
-penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@d771dfa5a3ef50f2c0af38448c893dde9e7c729f
+penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@94c266eedf6a3699826d3851383bc6bd0eb0c11a
 labscout @ git+https://github.com/jwklijnsma/labscout@034e751eb523c70261cdcd807aa5c898358d3618
