@@ -5,7 +5,7 @@ helmreview @ git+https://github.com/jwklijnsma/helmreview@78ee45982a589cbc0a07fa
 fixplan @ git+https://github.com/jwklijnsma/fixplan@d407d2ebe065c3cb16e2a72cdcf82dd1ccd4b96e
 greenlight @ git+https://github.com/jwklijnsma/greenlight@2bf748e659cb393b675093abafdb9bcdc0e22d77
 docpipe @ git+https://github.com/jwklijnsma/docpipe@19950c1cf879a2d4bdebe4da09a575fab706a355
-lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@de00e3fdc2c860af0136f802b6f761834a872151
+lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@v0.1.10
 vulnboard @ git+https://github.com/jwklijnsma/vulnboard@db47c947e8025de28a84e42e794321ec6f65f54c
 penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@889092da8c41177d2b144600988aeea84e0bb6ea
 labscout @ git+https://github.com/jwklijnsma/labscout@a61705b9d582f178aa9f19fe67ffc4ee05751014
