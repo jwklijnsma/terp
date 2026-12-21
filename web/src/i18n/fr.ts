@@ -14,6 +14,9 @@ const fr: Messages = {
   "login.token": "Jeton",
   "login.submit": "Se connecter",
   "login.wrong": "Ce jeton n'est pas accepté.",
+  "login.sso": "L'authentification unique est activée. Connectez-vous via votre fournisseur d'identité ; le jeton d'API est réservé aux scripts.",
+  "login.sso_retry": "Réessayer",
+  "login.ip": "Ce jeton ne peut pas être utilisé depuis votre adresse IP.",
 
   "dash.servers": "Serveurs de modèles",
   "dash.server_up": "en ligne · {n} modèles",

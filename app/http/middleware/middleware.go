@@ -171,6 +171,40 @@ func saneUser(u string) bool {
 	return len(u) <= 256 && !strings.ContainsAny(u, "\r\n\t\x00")
 }
 
+// TokenIPs refuses an API request that carries a bearer token from an address outside allowed
+// (TERP_API_ALLOWED_IPS). With an empty list it does nothing. A request that SSO signed in is
+// let through: the proxy is the control for people, the list is for the token that scripts hold.
+// With trustProxy the client is the last X-Forwarded-For entry (the one the reverse proxy added;
+// earlier entries come from the client and can be forged), otherwise the TCP peer.
+func TokenIPs(allowed []netip.Prefix, trustProxy bool, public map[string]bool) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		if len(allowed) == 0 {
+			return next
+		}
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if strings.HasPrefix(r.URL.Path, "/api/") && !public[r.URL.Path] && SSOUser(r.Context()) == "" &&
+				strings.HasPrefix(r.Header.Get("Authorization"), "Bearer ") &&
+				!peerTrusted(clientAddr(r, trustProxy), allowed) {
+				WriteError(w, http.StatusForbidden, "errors.ip_not_allowed", "this token may not be used from your IP address")
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+func clientAddr(r *http.Request, trustProxy bool) string {
+	if trustProxy {
+		if fwd := r.Header.Get("X-Forwarded-For"); fwd != "" {
+			parts := strings.Split(fwd, ",")
+			if last := strings.TrimSpace(parts[len(parts)-1]); last != "" {
+				return last
+			}
+		}
+	}
+	return r.RemoteAddr
+}
+
 // Auth requires "Authorization: Bearer <token>" on /api/ routes, except the public
 // ones. With token "" (TERP_AUTH=none) everything is open. A request that SSO
 // signed in needs no token.

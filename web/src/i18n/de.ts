@@ -14,6 +14,9 @@ const de: Messages = {
   "login.token": "Token",
   "login.submit": "Anmelden",
   "login.wrong": "Dieses Token wird nicht akzeptiert.",
+  "login.sso": "Single Sign-on ist aktiv. Melde dich über deinen Identitätsanbieter an; das API-Token ist nur für Skripte.",
+  "login.sso_retry": "Erneut anmelden",
+  "login.ip": "Dieses Token darf von deiner IP-Adresse nicht verwendet werden.",
 
   "dash.servers": "Modellserver",
   "dash.server_up": "online · {n} Modelle",

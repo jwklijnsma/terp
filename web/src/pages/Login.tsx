@@ -3,7 +3,7 @@ import { api, ApiError, setToken } from "../api";
 import { Logo } from "../components";
 import { useI18n } from "../i18n";
 
-export function Login({ onDone }: { onDone: () => void }) {
+export function Login({ onDone, sso = false }: { onDone: () => void; sso?: boolean }) {
   const { t } = useI18n();
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
@@ -19,10 +19,35 @@ export function Login({ onDone }: { onDone: () => void }) {
       onDone();
     } catch (err) {
       setToken("");
-      setError(err instanceof ApiError && err.status === 401 ? t("login.wrong") : t("error.offline"));
+      setError(
+        err instanceof ApiError && err.status === 403
+          ? t("login.ip")
+          : err instanceof ApiError && err.status === 401
+            ? t("login.wrong")
+            : t("error.offline"),
+      );
     } finally {
       setBusy(false);
     }
+  }
+
+  if (sso) {
+    // SSO is on: the token form is hidden. The proxy signs people in; scripts use the Bearer header.
+    return (
+      <div className="login">
+        <div className="panel">
+          <div className="brand big">
+            <Logo size={40} /> terp
+          </div>
+          <p className="muted">{t("app.tagline")}</p>
+          <h2>{t("login.title")}</h2>
+          <p className="small muted">{t("login.sso")}</p>
+          <button className="primary" onClick={() => window.location.reload()}>
+            {t("login.sso_retry")}
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

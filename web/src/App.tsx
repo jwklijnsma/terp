@@ -77,7 +77,7 @@ export function App() {
 
   if (offline) return <div className="alert error center">{t("error.offline")}</div>;
   if (!info) return <div className="muted center">{t("common.loading")}</div>;
-  if (!authed) return <Login onDone={() => setAuthed(true)} />;
+  if (!authed) return <Login onDone={() => setAuthed(true)} sso={!!info?.sso} />;
 
   // routes: #/  #/e/<engine>[/<job>]  #/settings   (old #/jobs/<id> links still work)
   let [page, arg, arg2] = route;
