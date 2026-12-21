@@ -97,6 +97,7 @@ func New(cfg *config.Config, log *slog.Logger, o Options) (*App, error) {
 		middleware.Logger(log),
 		middleware.SecurityHeaders,
 		middleware.SSO(cfg.TrustedProxies, cfg.SSOHeader),
+		middleware.TokenIPs(cfg.APIAllowedIPs, cfg.TrustProxy, routes.Public),
 		middleware.Auth(token, routes.Public, func(r *http.Request) string {
 			return tr.T(tr.FromRequest(r), "errors.unauthorized")
 		}),

@@ -21,6 +21,8 @@ message, instead of failing halfway through a job.
 | `TERP_ENABLE_PENTEST` | off | Allows PenLocal-lite **plan** and **run**. Demo mode always works. |
 | `TERP_PYTHON` | `python3` | Interpreter with `terp_engines` installed. |
 | `TERP_TRUSTED_PROXIES` | — | Reverse proxies (IPs or CIDRs, comma separated) that may sign users in with `TERP_SSO_HEADER`. Setting it turns single sign-on on. |
+| `TERP_API_ALLOWED_IPS` | — | IPs or CIDRs, comma separated. When set, the API token only works from these addresses (403 elsewhere). Single sign-on sessions are not checked. |
+| `TERP_TRUST_PROXY` | `0` | `1` behind a reverse proxy: the client address is the last `X-Forwarded-For` entry. |
 | `TERP_SSO_HEADER` | `X-authentik-username` | Header with the signed-in user, set by the proxy's forward auth. |
 
 ## Ollama servers

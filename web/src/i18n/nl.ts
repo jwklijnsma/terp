@@ -14,6 +14,9 @@ const nl: Messages = {
   "login.token": "Token",
   "login.submit": "Aanmelden",
   "login.wrong": "Dat token wordt niet geaccepteerd.",
+  "login.sso": "Single sign-on staat aan. Log in via je identiteitsprovider; het API-token is alleen voor scripts.",
+  "login.sso_retry": "Opnieuw inloggen",
+  "login.ip": "Dit token mag niet vanaf je IP-adres gebruikt worden.",
 
   "dash.servers": "Modelservers",
   "dash.server_up": "online · {n} modellen",

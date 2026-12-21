@@ -42,6 +42,13 @@ type Config struct {
 	// SSOHeader; for anyone else the header is ignored and the token is still needed.
 	TrustedProxies []netip.Prefix // TERP_TRUSTED_PROXIES: IPs or CIDRs, comma separated
 	SSOHeader      string         // TERP_SSO_HEADER, default X-authentik-username
+
+	// APIAllowedIPs limits where the API token works (TERP_API_ALLOWED_IPS: IPs or CIDRs, comma
+	// separated; empty = anywhere). A request signed in by SSO is not checked. TrustProxy
+	// (TERP_TRUST_PROXY=1) takes the client address from the last X-Forwarded-For entry, the one
+	// the reverse proxy added; set it only when every request passes through such a proxy.
+	APIAllowedIPs []netip.Prefix
+	TrustProxy    bool
 }
 
 // Load reads the environment. It returns an error for values that are set but invalid,
@@ -80,6 +87,10 @@ func Load(version string) (*Config, error) {
 	if c.TrustedProxies, err = ParsePrefixes(env("TERP_TRUSTED_PROXIES", "")); err != nil {
 		return nil, err
 	}
+	if c.APIAllowedIPs, err = parsePrefixes("TERP_API_ALLOWED_IPS", env("TERP_API_ALLOWED_IPS", "")); err != nil {
+		return nil, err
+	}
+	c.TrustProxy = truthy(os.Getenv("TERP_TRUST_PROXY"))
 	c.SSOHeader = env("TERP_SSO_HEADER", "")
 	switch {
 	case c.SSOHeader != "" && len(c.TrustedProxies) == 0:
@@ -138,7 +149,9 @@ func ParseServers(s string) ([]OllamaServer, error) {
 func (c *Config) SSOEnabled() bool { return c.SSOHeader != "" && len(c.TrustedProxies) > 0 }
 
 // ParsePrefixes reads "10.0.0.5, 192.168.1.0/24, ::1" (bare IPs become /32 or /128).
-func ParsePrefixes(s string) ([]netip.Prefix, error) {
+func ParsePrefixes(s string) ([]netip.Prefix, error) { return parsePrefixes("TERP_TRUSTED_PROXIES", s) }
+
+func parsePrefixes(name, s string) ([]netip.Prefix, error) {
 	var out []netip.Prefix
 	for _, part := range strings.Split(s, ",") {
 		part = strings.TrimSpace(part)
@@ -148,14 +161,14 @@ func ParsePrefixes(s string) ([]netip.Prefix, error) {
 		if strings.Contains(part, "/") {
 			p, err := netip.ParsePrefix(part)
 			if err != nil {
-				return nil, fmt.Errorf("TERP_TRUSTED_PROXIES: %q is not an IP or CIDR", part)
+				return nil, fmt.Errorf("%s: %q is not an IP or CIDR", name, part)
 			}
 			out = append(out, p.Masked())
 			continue
 		}
 		a, err := netip.ParseAddr(part)
 		if err != nil {
-			return nil, fmt.Errorf("TERP_TRUSTED_PROXIES: %q is not an IP or CIDR", part)
+			return nil, fmt.Errorf("%s: %q is not an IP or CIDR", name, part)
 		}
 		a = a.Unmap()
 		out = append(out, netip.PrefixFrom(a, a.BitLen()))

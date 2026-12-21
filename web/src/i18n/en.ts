@@ -14,6 +14,9 @@ const en = {
   "login.token": "Token",
   "login.submit": "Sign in",
   "login.wrong": "That token is not accepted.",
+  "login.sso": "Single sign-on is on. Sign in through your identity provider; the API token is only for scripts.",
+  "login.sso_retry": "Retry sign-in",
+  "login.ip": "This token may not be used from your IP address.",
 
   "dash.servers": "Model servers",
   "dash.server_up": "up · {n} models",

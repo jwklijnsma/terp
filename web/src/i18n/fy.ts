@@ -15,6 +15,9 @@ const fy: Messages = {
   "login.token": "Token",
   "login.submit": "Oanmelde",
   "login.wrong": "Dat token wurdt net akseptearre.",
+  "login.sso": "Single sign-on stiet oan. Meld dy oan fia dyn identiteitsprovider; it API-token is allinnich foar skripts.",
+  "login.sso_retry": "Opnij oanmelde",
+  "login.ip": "Dit token mei net fan dyn IP-adres brûkt wurde.",
 
   "dash.servers": "Modelservers",
   "dash.server_up": "online · {n} modellen",

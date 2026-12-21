@@ -24,3 +24,11 @@
 
 Report a problem privately through
 [GitHub security advisories](https://github.com/jwklijnsma/terp/security/advisories/new).
+
+### Token login off with single sign-on
+While single sign-on is configured (`TERP_TRUSTED_PROXIES`), the web login page shows no token box: people sign in through the proxy. Scripts and CI keep using `Authorization: Bearer <token>`.
+### Limit where the token works
+| Variable | Default | Meaning |
+|---|---|---|
+| `TERP_API_ALLOWED_IPS` | *(empty: any address)* | Comma-separated IPs/CIDRs, e.g. `192.168.1.10, 10.0.0.0/8`. When set, a request that authenticates with the token from any other address is refused. An entry that is not an address or network is ignored and logged; a list with only such entries lets nobody in. A single sign-on session is not checked. |
+| `TERP_TRUST_PROXY` | `0` | `1` behind a reverse proxy: the client address is then the **last** `X-Forwarded-For` entry (the one your proxy added). Only set it when every request passes through such a proxy. |
