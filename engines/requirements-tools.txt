@@ -1,11 +1,11 @@
 # The tools terp drives, pinned to a commit of each project. Renovate bumps the refs.
 # Build with: pip install -r engines/requirements-tools.txt ./engines
-ansreview[lint] @ git+https://github.com/jwklijnsma/ansreview@266458991caa502eec4190c1f46c78b6424d6d63
-helmreview @ git+https://github.com/jwklijnsma/helmreview@da7d2e75e2270f11305184621f33f2574124e006
+ansreview[lint] @ git+https://github.com/jwklijnsma/ansreview@cf5e58444e7a7af66708ba53324a7108e17779b9
+helmreview @ git+https://github.com/jwklijnsma/helmreview@ab141833a60e056ccf9bc62aa800010c6a24d156
 fixplan @ git+https://github.com/jwklijnsma/fixplan@724ca28afe46fa5714f61772a5750a70935f7a47
-greenlight @ git+https://github.com/jwklijnsma/greenlight@d1d146c2545f98a4045ffe0f1ffd61d1642350c9
+greenlight @ git+https://github.com/jwklijnsma/greenlight@2b8ff0c5afba28e08cd87b8fc8ad0239f8a51c42
 docpipe @ git+https://github.com/jwklijnsma/docpipe@5aaf40299edfaa2b496b6b1dfea94f4d38e1e6e9
-lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@b1669032d68c02493bae97589a4e7f6ea8460d1d
-vulnboard @ git+https://github.com/jwklijnsma/vulnboard@b5ca9c1d57dc562543d2fa3ff01fab9aeb1a6ba9
-penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@88c04a1adc42fe5207eca493dd1a454e13fad3ef
-labscout @ git+https://github.com/jwklijnsma/labscout@1cfdc931378fb3dbc335009b87a756157ebd6f01
+lorekeeper[pdf] @ git+https://github.com/jwklijnsma/lorekeeper@7fde1a2d40225987db3584bced6ba5e047ea9d06
+vulnboard @ git+https://github.com/jwklijnsma/vulnboard@eed7a31729ed68dca7b8e098ca08c36ba76f2133
+penlocal-lite @ git+https://github.com/jwklijnsma/Penlocal-lite@935786c7f62b3d470c0a7862a39b771e3714fe86
+labscout @ git+https://github.com/jwklijnsma/labscout@0e288168664d5ef83107afb6f67da1f7071b7568
